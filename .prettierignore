@@ -1,0 +1,8 @@
+node_modules/
+package-lock.json
+playwright-report/
+blob-report/
+test-results/
+test-results-*/
+logs/
+eslint.config.mjs

@@ -1,0 +1,50 @@
+{
+  "name": "playwright-booking-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright + TypeScript end-to-end framework for a hotel booking site, with API pre-checks and self-cleaning tests",
+  "type": "commonjs",
+  "keywords": [
+    "playwright",
+    "typescript",
+    "e2e",
+    "test-automation",
+    "page-object-model"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "npm run test:unit && playwright test --project=API --project=UI",
+    "test:unit": "playwright test --project=Unit --reporter=line",
+    "test:api": "playwright test --project=API",
+    "test:ui": "playwright test --project=UI",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:headed": "playwright test --project=UI --headed",
+    "test:debug": "playwright test --project=UI --debug",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "lint:assertions": "node scripts/sync-assert-names.mjs",
+    "lint:assertions:check": "node scripts/sync-assert-names.mjs --check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "verify": "npm run typecheck && npm run lint && npm run lint:assertions:check && npm run format:check && npm run test:unit"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^25.0.9",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-playwright": "^2.5.0",
+    "prettier": "3.8.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.53.1"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3"
+  }
+}
